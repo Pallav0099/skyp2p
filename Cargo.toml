@@ -1,0 +1,28 @@
+[package]
+name = "skyp2p"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# --- Core P2P Stack (Fixed at 0.29 to match our logic) ---
+iroh = "0.29.0"
+iroh-gossip = "0.29.0"
+iroh-base = "0.29.0" # Needed for SecretKey/PublicKey types
+tokio = { version = "1.40", features = ["full"] }
+anyhow = "1.0.90"
+futures-lite = "2.3.0"
+
+# --- Serialization & Storage ---
+serde = { version = "1.0.210", features = ["derive"] }
+postcard = "1.1.3"
+redb = "2.6.3" # Matches the version your cargo update found
+rand = "0.8.5"
+
+# --- CLI & Interface (The Vibe) ---
+colored = "2.1.0"
+indicatif = "0.17.8"
+whoami = "1.5.1"
+blake3 = "1.5.4"
+bytes = "1.11.1"
+ratatui = "0.29"
+crossterm = "0.28"
